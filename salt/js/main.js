@@ -7,7 +7,7 @@
 /* ---------- Datos de contacto (editar acá) ---------- */
 const ESTUDIO = {
   nombre: 'Arq Plano 27',
-  lugar: 'Buenos Aires + Rosario',
+  lugar: 'Buenos Aires, Argentina',
   firma: 'Estudio de arquitectura<br>dirigido por<br><i>Macarena Echazu</i>',
   telefono: '+54 9 11 0000 0000',
   email: 'macarenaechazu@gmail.com',
