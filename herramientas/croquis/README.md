@@ -59,6 +59,16 @@ Qué hace:
   de los otros planos (los vidrios encerrados quedan en ese mismo tono suave).
 - Lo centra en un lienzo de **1495×1052 px**, con 920 px de alto de dibujo.
 
+Si la imagen ya viene con el encuadre deseado (por ejemplo, con aire arriba para que el dibujo
+quede más chico y más abajo), usar `--mantener-encuadre`: respeta los márgenes del original en
+vez de recortar al dibujo.
+
+```bash
+python3 plano.py plano.png plano-sitio.png --mantener-encuadre
+```
+
+El plano actual de Obra Olleros se hizo así.
+
 ## 3. Cargarlo en Framer
 
 - **Croquis de la lista de Inicio**: componente `CroquisLista` (propiedades "Croquis 1…6").

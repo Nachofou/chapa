@@ -5,6 +5,8 @@ import numpy as np
 from PIL import Image
 
 src, dst = sys.argv[1], sys.argv[2]
+# --mantener-encuadre: respeta los márgenes de la imagen original (no recorta al dibujo)
+mantener = "--mantener-encuadre" in sys.argv[3:]
 im = Image.open(src).convert("RGBA")
 fondo_blanco = Image.new("RGBA", im.size, (255, 255, 255, 255))
 fondo_blanco.alpha_composite(im)
@@ -40,13 +42,14 @@ alpha[borde] = np.clip((255 - lum[borde]) * 1.4, 0, 255)
 col[borde] = 0
 
 out = Image.fromarray(np.dstack([col, alpha]).astype(np.uint8), "RGBA")
-out = out.crop(out.getbbox())
+if not mantener:
+    out = out.crop(out.getbbox())
 
 # lienzo como los otros planos del sitio
 CW, CH = 1495, 1052
-alto = 920
-esc = alto / out.height
-out = out.resize((round(out.width * esc), alto), Image.LANCZOS)
+alto = CH if mantener else 920
+esc = min(alto / out.height, CW / out.width)
+out = out.resize((round(out.width * esc), round(out.height * esc)), Image.LANCZOS)
 lienzo = Image.new("RGBA", (CW, CH), (0, 0, 0, 0))
 lienzo.alpha_composite(out, ((CW - out.width) // 2, (CH - out.height) // 2))
 lienzo.save(dst)
