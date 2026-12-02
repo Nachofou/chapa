@@ -67,8 +67,6 @@ vez de recortar al dibujo.
 python3 plano.py plano.png plano-sitio.png --mantener-encuadre
 ```
 
-El plano actual de Obra Olleros se hizo así.
-
 ## 3. Cargarlo en Framer
 
 - **Croquis de la lista de Inicio**: componente `CroquisLista` (propiedades "Croquis 1…6").
